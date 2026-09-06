@@ -1192,6 +1192,11 @@
   // Lightbox
   let galleryImages = [];
   let currentIndex = 0;
+  let startX = 0;
+  let currentX = 0;
+  let isDragging = false;
+  let scale = 1;
+  let lastTap = 0;
 
   function buildGalleryList() {
     galleryImages = Array.from(document.querySelectorAll('.gallery-item img')).map(img => img.src);
@@ -1201,30 +1206,47 @@
     buildGalleryList();
     const img = el.querySelector('img');
     currentIndex = galleryImages.indexOf(img.src);
-    showLightboxImage();
+    scale = 1;
+    showLightboxImage(false);
     document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
   }
 
-  function showLightboxImage() {
+  function showLightboxImage(animate = true) {
+    const wrap = document.getElementById('lightbox-img-wrap');
     const lbImg = document.getElementById('lightbox-img');
+    
+    if (animate) {
+      wrap.style.transition = 'transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+    } else {
+      wrap.style.transition = 'none';
+    }
+    
+    wrap.style.transform = 'translateX(0)';
     lbImg.style.opacity = 0;
     lbImg.src = '';
+    scale = 1;
+    lbImg.style.transform = 'scale(1)';
+    
     setTimeout(() => {
       lbImg.src = galleryImages[currentIndex];
       lbImg.style.opacity = 1;
-    }, 150);
+    }, animate ? 50 : 10);
+    
     document.getElementById('lightbox-counter').textContent =
       (currentIndex + 1) + ' / ' + galleryImages.length;
   }
 
   function navigateLightbox(dir) {
     currentIndex = (currentIndex + dir + galleryImages.length) % galleryImages.length;
-    showLightboxImage();
+    showLightboxImage(true);
   }
 
   function closeLightbox() {
     document.getElementById('lightbox').classList.remove('open');
     document.getElementById('lightbox-img').src = '';
+    document.body.style.overflow = '';
+    scale = 1;
   }
 
   document.addEventListener('keydown', e => {
@@ -1233,31 +1255,76 @@
     if (e.key === 'ArrowLeft') navigateLightbox(-1);
   });
 
-  // Swipe support for mobile
-  let touchStartX = 0;
-  let touchEndX = 0;
-  let isSwiping = false;
+  // Smooth swipe + double tap zoom
+  const lightbox = document.getElementById('lightbox');
+  const wrap = document.getElementById('lightbox-img-wrap');
+  const lbImg = document.getElementById('lightbox-img');
 
-  document.addEventListener('touchstart', e => {
-    if (!document.getElementById('lightbox').classList.contains('open')) return;
-    touchStartX = e.changedTouches[0].screenX;
-    isSwiping = true;
-  }, { passive: true });
-
-  document.addEventListener('touchmove', e => {
-    if (!isSwiping) return;
-  }, { passive: true });
-
-  document.addEventListener('touchend', e => {
-    if (!document.getElementById('lightbox').classList.contains('open')) return;
-    if (!isSwiping) return;
-    touchEndX = e.changedTouches[0].screenX;
-    const diff = touchStartX - touchEndX;
-    if (Math.abs(diff) > 40) {
-      if (diff > 0) navigateLightbox(1);
-      else navigateLightbox(-1);
+  // Double tap to zoom
+  lightbox.addEventListener('touchend', e => {
+    const now = Date.now();
+    const timeSince = now - lastTap;
+    if (timeSince < 300 && timeSince > 0) {
+      // Double tap
+      if (scale === 1) {
+        scale = 2.5;
+        lbImg.style.transition = 'transform 0.3s ease';
+        lbImg.style.transform = `scale(${scale})`;
+      } else {
+        scale = 1;
+        lbImg.style.transition = 'transform 0.3s ease';
+        lbImg.style.transform = 'scale(1)';
+      }
+      e.preventDefault();
     }
-    isSwiping = false;
+    lastTap = now;
+  });
+
+  // Smooth swipe between photos
+  let touchStartTime = 0;
+
+  lightbox.addEventListener('touchstart', e => {
+    if (scale > 1) return; // Don't swipe when zoomed
+    startX = e.touches[0].clientX;
+    currentX = startX;
+    isDragging = true;
+    touchStartTime = Date.now();
+    wrap.style.transition = 'none';
+  }, { passive: true });
+
+  lightbox.addEventListener('touchmove', e => {
+    if (!isDragging || scale > 1) return;
+    currentX = e.touches[0].clientX;
+    const diff = currentX - startX;
+    wrap.style.transform = `translateX(${diff}px)`;
+  }, { passive: true });
+
+  lightbox.addEventListener('touchend', e => {
+    if (!isDragging || scale > 1) return;
+    isDragging = false;
+    const diff = currentX - startX;
+    const duration = Date.now() - touchStartTime;
+    const velocity = Math.abs(diff) / duration;
+
+    wrap.style.transition = 'transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+
+    if (Math.abs(diff) > 80 || velocity > 0.5) {
+      if (diff < 0) {
+        wrap.style.transform = 'translateX(-100%)';
+        setTimeout(() => {
+          currentIndex = (currentIndex + 1) % galleryImages.length;
+          showLightboxImage(false);
+        }, 200);
+      } else {
+        wrap.style.transform = 'translateX(100%)';
+        setTimeout(() => {
+          currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+          showLightboxImage(false);
+        }, 200);
+      }
+    } else {
+      wrap.style.transform = 'translateX(0)';
+    }
   }, { passive: true });
 </script>
 </body>
