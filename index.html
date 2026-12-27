@@ -407,6 +407,7 @@
 
   .gallery-item img {
     width: 100%;
+    height: auto;
     display: block;
     transition: transform 0.6s ease;
     filter: brightness(0.97);
@@ -858,8 +859,8 @@
   }
 
   .lightbox img {
-    max-height: 88vh;
-    max-width: 80vw;
+    height: 88vh;
+    width: 80vw;
     object-fit: contain;
     transition: opacity 0.2s ease;
     display: block;
@@ -871,6 +872,7 @@
     position: absolute;
     top: 2rem;
     right: 2.5rem;
+    z-index: 210;
     font-size: 11px;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -996,8 +998,8 @@
 
     /* LIGHTBOX */
     .lightbox img {
-      max-width: 95vw !important;
-      max-height: 80vh !important;
+      width: 95vw !important;
+      height: 80vh !important;
     }
 
     .lightbox-arrow { display: none !important; }
@@ -1031,39 +1033,39 @@
 <!-- GALLERY -->
 <div class="page active" id="page-gallery">
   <div class="gallery-grid" style="padding-top: 6.5rem;">
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF4257.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF1237.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF2023.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF3048.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF3150.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF3486.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF4152.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF4445.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF4465.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF6171.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF6336.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF6797.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF7143.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF7297.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF8171.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF1126.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF8405.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF0782.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF1272.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF0743.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF3074.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF3093.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF2865.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF4213.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF6224.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF1846.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF1545.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF4276.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF2209.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF3442.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF4477.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF4859.jpg" alt="Photo"></div>
-    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" src="https://pureedeepesh.github.io/Dipesh-Puri/images/DSCF4609.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="1209" src="images/thumbs/DSCF4257.jpg" data-full="images/DSCF4257.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="600" src="images/thumbs/DSCF1237.jpg" data-full="images/DSCF1237.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="1350" src="images/thumbs/DSCF2023.jpg" data-full="images/DSCF2023.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="600" src="images/thumbs/DSCF3048.jpg" data-full="images/DSCF3048.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="600" src="images/thumbs/DSCF3150.jpg" data-full="images/DSCF3150.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="600" src="images/thumbs/DSCF3486.jpg" data-full="images/DSCF3486.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="1144" src="images/thumbs/DSCF4152.jpg" data-full="images/DSCF4152.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="900" src="images/thumbs/DSCF4445.jpg" data-full="images/DSCF4445.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="1350" src="images/thumbs/DSCF4465.jpg" data-full="images/DSCF4465.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="1350" src="images/thumbs/DSCF6171.jpg" data-full="images/DSCF6171.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="600" src="images/thumbs/DSCF6336.jpg" data-full="images/DSCF6336.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="1350" src="images/thumbs/DSCF6797.jpg" data-full="images/DSCF6797.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="1350" src="images/thumbs/DSCF7143.jpg" data-full="images/DSCF7143.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="1350" src="images/thumbs/DSCF7297.jpg" data-full="images/DSCF7297.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="600" src="images/thumbs/DSCF8171.jpg" data-full="images/DSCF8171.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="1439" src="images/thumbs/DSCF1126.jpg" data-full="images/DSCF1126.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="1350" src="images/thumbs/DSCF8405.jpg" data-full="images/DSCF8405.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="1350" src="images/thumbs/DSCF0782.jpg" data-full="images/DSCF0782.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="1125" src="images/thumbs/DSCF1272.jpg" data-full="images/DSCF1272.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="1350" src="images/thumbs/DSCF0743.jpg" data-full="images/DSCF0743.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="1125" src="images/thumbs/DSCF3074.jpg" data-full="images/DSCF3074.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="1125" src="images/thumbs/DSCF3093.jpg" data-full="images/DSCF3093.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="600" src="images/thumbs/DSCF2865.jpg" data-full="images/DSCF2865.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="600" src="images/thumbs/DSCF4213.jpg" data-full="images/DSCF4213.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="1350" src="images/thumbs/DSCF6224.jpg" data-full="images/DSCF6224.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="1350" src="images/thumbs/DSCF1846.jpg" data-full="images/DSCF1846.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="1387" src="images/thumbs/DSCF1545.jpg" data-full="images/DSCF1545.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="645" src="images/thumbs/DSCF4276.jpg" data-full="images/DSCF4276.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="1350" src="images/thumbs/DSCF2209.jpg" data-full="images/DSCF2209.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="1125" src="images/thumbs/DSCF3442.jpg" data-full="images/DSCF3442.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="1350" src="images/thumbs/DSCF4477.jpg" data-full="images/DSCF4477.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="600" src="images/thumbs/DSCF4859.jpg" data-full="images/DSCF4859.jpg" alt="Photo"></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img loading="lazy" decoding="async" width="900" height="600" src="images/thumbs/DSCF4609.jpg" data-full="images/DSCF4609.jpg" alt="Photo"></div>
   </div>
   </div>
   </div>
@@ -1164,7 +1166,7 @@
 <div class="lightbox" id="lightbox">
   <span class="lightbox-close" onclick="closeLightbox()">Close ✕</span>
   <button class="lightbox-arrow lightbox-prev" onclick="navigateLightbox(-1)">&#8592;</button>
-  <div class="lightbox-img-wrap">
+  <div class="lightbox-img-wrap" id="lightbox-img-wrap">
     <img id="lightbox-img" src="" alt="">
   </div>
   <button class="lightbox-arrow lightbox-next" onclick="navigateLightbox(1)">&#8594;</button>
@@ -1199,13 +1201,13 @@
   let lastTap = 0;
 
   function buildGalleryList() {
-    galleryImages = Array.from(document.querySelectorAll('.gallery-item img')).map(img => img.src);
+    galleryImages = Array.from(document.querySelectorAll('.gallery-item img')).map(img => ({ thumb: img.getAttribute('src'), full: img.dataset.full }));
   }
 
   function openLightbox(el) {
     buildGalleryList();
     const img = el.querySelector('img');
-    currentIndex = galleryImages.indexOf(img.src);
+    currentIndex = Array.from(document.querySelectorAll('.gallery-item img')).indexOf(img);
     scale = 1;
     showLightboxImage(false);
     document.getElementById('lightbox').classList.add('open');
@@ -1229,8 +1231,15 @@
     lbImg.style.transform = 'scale(1)';
     
     setTimeout(() => {
-      lbImg.src = galleryImages[currentIndex];
+      // show the thumbnail at once, swap in the full photo when it arrives
+      const photo = galleryImages[currentIndex];
+      lbImg.src = photo.thumb;
       lbImg.style.opacity = 1;
+      const full = new Image();
+      full.onload = () => {
+        if (galleryImages[currentIndex] === photo && lightbox.classList.contains('open')) lbImg.src = photo.full;
+      };
+      full.src = photo.full;
     }, animate ? 50 : 10);
     
     document.getElementById('lightbox-counter').textContent =
@@ -1250,6 +1259,7 @@
   }
 
   document.addEventListener('keydown', e => {
+    if (!document.getElementById('lightbox').classList.contains('open')) return;
     if (e.key === 'Escape') closeLightbox();
     if (e.key === 'ArrowRight') navigateLightbox(1);
     if (e.key === 'ArrowLeft') navigateLightbox(-1);
