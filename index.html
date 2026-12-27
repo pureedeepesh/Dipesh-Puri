@@ -469,6 +469,8 @@
 
   .about-img-frame {
     position: relative;
+    max-width: 440px;
+    margin: 0 auto;
   }
 
   .about-img-frame::before {
@@ -484,6 +486,7 @@
 
   .about-img-frame img {
     width: 100%;
+    height: auto;
     display: block;
     position: relative;
     z-index: 1;
@@ -822,6 +825,29 @@
   .form-status { font-size: 13px; line-height: 1.7; color: var(--text); }
   .submit-btn:disabled { opacity: 0.5; }
 
+  /* MESSAGE SENT POP-UP */
+  .sent-popup {
+    margin: auto;
+    width: min(420px, calc(100% - 3rem));
+    border: 0.5px solid var(--accent);
+    background: var(--bg);
+    color: var(--text);
+    text-align: center;
+    cursor: auto;
+  }
+  .sent-popup::backdrop { background: rgba(10,10,10,0.55); }
+  .sent-popup-body { padding: 3rem 2rem 2.5rem; }
+  .sent-popup h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.25;
+    text-wrap: balance;
+    margin-bottom: 1rem;
+  }
+  .sent-popup p { font-size: 15px; line-height: 1.7; margin-bottom: 2rem; }
+  .sent-popup .submit-btn { cursor: pointer; margin: 0; }
+
   /* ANIMATIONS */
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(20px); }
@@ -999,6 +1025,11 @@
     .contact-left h2 { font-size: 36px; }
     .form-row { grid-template-columns: 1fr !important; }
 
+    /* 16px stops iPhone zooming in when a field is tapped */
+    .form-field input,
+    .form-field textarea,
+    .form-field select { font-size: 16px; }
+
     /* LIGHTBOX */
     .lightbox img {
       width: 95vw !important;
@@ -1079,10 +1110,7 @@
   <div class="about-wrap">
     <div class="about-img-side">
       <div class="about-img-frame">
-        <div class="about-img-placeholder">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          <span>Your portrait here</span>
-        </div>
+        <img src="images/portrait.jpg" width="900" height="1260" loading="lazy" alt="Portrait of Dipesh Puri">
       </div>
     </div>
     <div class="about-text-side">
@@ -1167,6 +1195,15 @@
   </ul>
 </footer>
 
+<!-- MESSAGE SENT POP-UP -->
+<dialog class="sent-popup" id="sent-popup" aria-labelledby="sent-title">
+  <form method="dialog" class="sent-popup-body">
+    <h3 id="sent-title">Thank you for getting in touch</h3>
+    <p>Your message has been sent. Expect a reply within a day.</p>
+    <button class="submit-btn">Close</button>
+  </form>
+</dialog>
+
 <!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox">
   <span class="lightbox-close" onclick="closeLightbox()">Close ✕</span>
@@ -1217,7 +1254,7 @@
       const result = await res.json();
       if (!res.ok || String(result.success) !== 'true') throw new Error(result.message);
       contactForm.reset();
-      status.textContent = 'Message sent. Thanks for getting in touch!';
+      document.getElementById('sent-popup').showModal();
     } catch (err) {
       status.textContent = 'Your message didn’t send. Please email dipeshpury3@gmail.com instead.';
     }
