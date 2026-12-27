@@ -819,6 +819,9 @@
 
   .footer-links a:hover { color: var(--text); }
 
+  .form-status { font-size: 13px; line-height: 1.7; color: var(--text); }
+  .submit-btn:disabled { opacity: 0.5; }
+
   /* ANIMATIONS */
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(20px); }
@@ -1133,14 +1136,14 @@
         <a class="social-link" href="https://www.instagram.com/deepesh_puree?igsh=MXJrMnZnb3hjYXNtcw%3D%3D&utm_source=qr" target="_blank">Instagram</a>
       </div>
     </div>
-    <div class="contact-form">
+    <form class="contact-form" id="contact-form">
       <div class="form-row">
-        <div class="form-field"><label>Name</label><input type="text" placeholder="Your name"></div>
-        <div class="form-field"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+        <div class="form-field"><label>Name</label><input type="text" name="name" autocomplete="name" placeholder="Your name" required></div>
+        <div class="form-field"><label>Email</label><input type="email" name="email" autocomplete="email" placeholder="your@email.com" required></div>
       </div>
       <div class="form-field">
         <label>Subject</label>
-        <select>
+        <select name="topic">
           <option>Commission a project</option>
           <option>Book an event</option>
           <option>License an image</option>
@@ -1148,9 +1151,11 @@
           <option>Just saying hello</option>
         </select>
       </div>
-      <div class="form-field"><label>Message</label><textarea placeholder="Tell me about your project..."></textarea></div>
-      <button class="submit-btn">Send message</button>
-    </div>
+      <div class="form-field"><label>Message</label><textarea name="message" required placeholder="Tell me about your project..."></textarea></div>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+    <button type="submit" class="submit-btn">Send message</button>
+    <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </div>
 
@@ -1190,6 +1195,35 @@
     document.getElementById('page-' + id).classList.add('active');
     window.scrollTo(0, 0);
   }
+
+  // Contact form (delivered by email through FormSubmit)
+  const contactForm = document.getElementById('contact-form');
+  contactForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const button = contactForm.querySelector('.submit-btn');
+    const status = contactForm.querySelector('.form-status');
+    const data = Object.fromEntries(new FormData(contactForm));
+    data._subject = 'Website enquiry: ' + data.topic;
+    data._replyto = data.email;
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    status.textContent = '';
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/dipeshpury3@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const result = await res.json();
+      if (!res.ok || String(result.success) !== 'true') throw new Error(result.message);
+      contactForm.reset();
+      status.textContent = 'Message sent. Thanks for getting in touch!';
+    } catch (err) {
+      status.textContent = 'Your message didn’t send. Please email dipeshpury3@gmail.com instead.';
+    }
+    button.disabled = false;
+    button.textContent = 'Send message';
+  });
 
   // Lightbox
   let galleryImages = [];
