@@ -1180,7 +1180,7 @@
         </select>
       </div>
       <div class="form-field"><label>Message</label><textarea name="message" required placeholder="Tell me about your project..."></textarea></div>
-      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
     <button type="submit" class="submit-btn">Send message</button>
     <p class="form-status" role="status" aria-live="polite"></p>
     </form>
@@ -1233,31 +1233,37 @@
     window.scrollTo(0, 0);
   }
 
-  // Contact form (delivered by email through FormSubmit)
+  // Contact form (delivered by email through Web3Forms)
   const contactForm = document.getElementById('contact-form');
   contactForm.addEventListener('submit', async e => {
     e.preventDefault();
     const button = contactForm.querySelector('.submit-btn');
     const status = contactForm.querySelector('.form-status');
     const data = Object.fromEntries(new FormData(contactForm));
-    data._subject = 'Website enquiry: ' + data.topic;
-    data._replyto = data.email;
+    data.access_key = '0c2c98cc-cda3-45d1-8f76-89b2c9f0a648'; // public key from web3forms.com
+    data.subject = 'Website enquiry: ' + data.topic;
+    data.from_name = data.name;
     button.disabled = true;
     button.textContent = 'Sending…';
     status.textContent = '';
+    // give up after 15 seconds so the button never stays on "Sending…"
+    const timeout = new AbortController();
+    const timer = setTimeout(() => timeout.abort(), 15000);
     try {
-      const res = await fetch('https://formsubmit.co/ajax/dipeshpury3@gmail.com', {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        signal: timeout.signal,
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(data)
       });
       const result = await res.json();
-      if (!res.ok || String(result.success) !== 'true') throw new Error(result.message);
+      if (!res.ok || !result.success) throw new Error(result.message);
       contactForm.reset();
       document.getElementById('sent-popup').showModal();
     } catch (err) {
-      status.textContent = 'Your message didn’t send. Please email dipeshpury3@gmail.com instead.';
+      status.textContent = 'Your message may not have sent. Please email dipeshpury3@gmail.com instead.';
     }
+    clearTimeout(timer);
     button.disabled = false;
     button.textContent = 'Send message';
   });
